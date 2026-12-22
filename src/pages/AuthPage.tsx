@@ -38,7 +38,7 @@ export function AuthPage() {
       setError(res.error ?? 'Unable to sign in.');
       return;
     }
-    navigate('/');
+    navigate('/dashboard');
   };
 
   const handleRegister = (e: React.FormEvent) => {
@@ -68,7 +68,7 @@ export function AuthPage() {
       setError(res.error ?? 'Registration failed.');
       return;
     }
-    navigate('/');
+    navigate('/dashboard');
   };
 
   return (
@@ -217,7 +217,7 @@ export function AuthPage() {
                     variant="secondary"
                     onClick={() => {
                       loginDemo('student');
-                      navigate('/');
+                      navigate('/dashboard');
                     }}
                   >
                     Student Demo Login
@@ -227,7 +227,7 @@ export function AuthPage() {
                     variant="secondary"
                     onClick={() => {
                       loginDemo('admin');
-                      navigate('/');
+                      navigate('/dashboard');
                     }}
                   >
                     Admin Demo Login

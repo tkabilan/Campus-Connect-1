@@ -3,6 +3,7 @@ import { HashRouter, Routes, Route, Navigate } from 'react-router-dom';
 import { AppProvider, useApp } from './context/AppContext';
 import { AppShell } from './components/layout/AppShell';
 import { ConfirmDialog, ToastContainer } from './components/ui/Primitives';
+import { LandingPage } from './pages/LandingPage';
 import { AuthPage } from './pages/AuthPage';
 import { OverviewPage } from './pages/OverviewPage';
 import { EducationPage } from './pages/EducationPage';
@@ -61,18 +62,25 @@ function AppRoutes() {
 
   return (
     <Routes>
+      {/* Flagship public landing page */}
+      <Route path="/" element={<LandingPage />} />
+
+      {/* Demo authentication */}
       <Route
         path="/login"
-        element={currentUser ? <Navigate to="/" replace /> : <AuthPage />}
+        element={currentUser ? <Navigate to="/dashboard" replace /> : <AuthPage />}
       />
+
+      {/* Authenticated student workspace */}
       <Route
-        path="/"
+        path="/dashboard"
         element={
           <ProtectedShell>
             <OverviewPage />
           </ProtectedShell>
         }
       />
+      <Route path="/overview" element={<Navigate to="/dashboard" replace />} />
       <Route
         path="/education"
         element={
@@ -129,7 +137,7 @@ function AppRoutes() {
           </ProtectedShell>
         }
       />
-      <Route path="*" element={<Navigate to={currentUser ? '/' : '/login'} replace />} />
+      <Route path="*" element={<Navigate to="/" replace />} />
     </Routes>
   );
 }

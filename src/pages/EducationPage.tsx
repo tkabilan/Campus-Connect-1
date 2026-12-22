@@ -364,6 +364,37 @@ export function EducationPage() {
         }
       />
 
+      <div className="grid grid-cols-2 lg:grid-cols-4 gap-4">
+        <Card className="p-4">
+          <p className="text-xs text-slate-500 dark:text-slate-400">Active Subjects</p>
+          <p className="mt-1 text-2xl font-bold font-mono tabular-nums text-slate-900 dark:text-white">
+            {data.subjects.length}
+          </p>
+        </Card>
+        <Card className="p-4">
+          <p className="text-xs text-slate-500 dark:text-slate-400">Avg Attendance</p>
+          <p className="mt-1 text-2xl font-bold font-mono tabular-nums text-blue-600 dark:text-blue-400">
+            {(() => {
+              const a = data.subjects.reduce((s, x) => s + x.attendedClasses, 0);
+              const t = data.subjects.reduce((s, x) => s + x.totalClasses, 0);
+              return t > 0 ? `${Math.round((a / t) * 100)}%` : '0%';
+            })()}
+          </p>
+        </Card>
+        <Card className="p-4">
+          <p className="text-xs text-slate-500 dark:text-slate-400">Open Assignments</p>
+          <p className="mt-1 text-2xl font-bold font-mono tabular-nums text-slate-900 dark:text-white">
+            {data.assignments.filter((a) => a.status !== 'Completed').length}
+          </p>
+        </Card>
+        <Card className="p-4">
+          <p className="text-xs text-slate-500 dark:text-slate-400">Exam Topics Ready</p>
+          <p className="mt-1 text-2xl font-bold font-mono tabular-nums text-emerald-600 dark:text-emerald-400">
+            {data.examTopics.filter((t) => t.prepared).length}/{data.examTopics.length}
+          </p>
+        </Card>
+      </div>
+
       <SegmentedTabs
         active={tab}
         onChange={setTab}

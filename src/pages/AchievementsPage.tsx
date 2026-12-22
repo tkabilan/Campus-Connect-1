@@ -16,7 +16,6 @@ import {
   Button,
   Card,
   Modal,
-  PageHeader,
   SegmentedTabs,
   StatMetric,
 } from '../components/ui/Primitives';
@@ -43,10 +42,28 @@ export function AchievementsPage() {
 
   return (
     <div className="space-y-6">
-      <PageHeader
-        title="Achievements Center"
-        subtitle="Track completed courses, sports citations, skill badges, academic milestones, and participation certificates."
-      />
+      <div className="rounded-2xl bg-gradient-to-r from-[#0B132B] via-[#131F42] to-[#312E81] text-white p-6 sm:p-8 border border-slate-800 flex flex-col lg:flex-row lg:items-center justify-between gap-6">
+        <div className="space-y-2 max-w-xl">
+          <p className="text-xs font-medium text-blue-300">
+            Student Merit Portfolio · {currentUser?.name}
+          </p>
+          <h1 className="text-2xl sm:text-3xl font-bold tracking-tight">
+            Achievements Center
+          </h1>
+          <p className="text-sm text-slate-300">
+            Completed courses, sports honors, skill badges, academic milestones, and printable participation certificates in one archive.
+          </p>
+        </div>
+        {data.achievements[0] && (
+          <div className="rounded-xl bg-white/10 backdrop-blur-sm border border-white/15 p-4 max-w-sm space-y-1.5 shrink-0">
+            <p className="text-[11px] font-medium text-violet-200">Latest Recognition</p>
+            <p className="text-sm font-semibold text-white">{data.achievements[0].title}</p>
+            <p className="text-xs text-slate-300 font-mono tabular-nums">
+              {data.achievements[0].issuer} · {data.achievements[0].date}
+            </p>
+          </div>
+        )}
+      </div>
 
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
         <StatMetric

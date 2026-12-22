@@ -10,6 +10,9 @@ export const ASSETS = {
   studentAvatar: '/src/assets/images/student_avatar_demo_1797928158250.jpg',
   sportsBanner: '/src/assets/images/sports_arena_banner_1797928158896.jpg',
   libraryBanner: '/src/assets/images/campus_library_banner_1797928157597.jpg',
+  landingAerial: '/src/assets/images/campus_landing_aerial_1797930786129.jpg',
+  transitShuttle: '/src/assets/images/campus_transit_shuttle_1797930788773.jpg',
+  careerStudio: '/src/assets/images/campus_career_studio_1797930789089.jpg',
 };
 
 export const DEMO_USERS: UserAccount[] = [

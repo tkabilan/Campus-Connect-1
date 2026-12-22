@@ -16,7 +16,6 @@ import {
   Field,
   Input,
   Modal,
-  PageHeader,
   ProgressBar,
   SegmentedTabs,
   Select,
@@ -117,18 +116,51 @@ export function SkillsPage() {
 
   return (
     <div className="space-y-6">
-      <PageHeader
-        title="Skill Development"
-        subtitle="Build technical, creative, and leadership capabilities with structured roadmaps, daily challenges, and a project portfolio."
-        action={
-          tab === 'portfolio' ? (
-            <Button onClick={() => setProjModalOpen(true)}>
-              <Plus className="w-4 h-4" />
-              Add Project
-            </Button>
-          ) : null
-        }
-      />
+      <div className="relative overflow-hidden rounded-2xl bg-gradient-to-br from-[#0B132B] via-[#172554] to-[#4C1D95] text-white p-6 sm:p-8 border border-slate-800">
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute -right-12 -top-12 w-72 h-72 rounded-full bg-violet-500/25 blur-3xl"
+        />
+        <div className="relative z-10 flex flex-col lg:flex-row lg:items-end justify-between gap-6">
+          <div className="space-y-2 max-w-xl">
+            <p className="text-xs font-medium text-violet-300">
+              Personal Growth Studio · {data.skills.length} skill tracks
+            </p>
+            <h1 className="text-2xl sm:text-3xl font-bold tracking-tight text-white">
+              Skill Development
+            </h1>
+            <p className="text-sm text-slate-200/90 leading-relaxed">
+              Build technical, creative, and leadership capabilities with interactive learning roadmaps, daily challenges, and a curated project portfolio.
+            </p>
+          </div>
+          <div className="flex flex-wrap items-center gap-6 shrink-0">
+            <div>
+              <p className="text-[11px] text-slate-300">Hours Logged</p>
+              <p className="text-2xl font-bold font-mono tabular-nums">
+                {data.skills.reduce((s, k) => s + k.hoursLogged, 0)}
+              </p>
+            </div>
+            <div>
+              <p className="text-[11px] text-slate-300">Challenge Pts</p>
+              <p className="text-2xl font-bold font-mono tabular-nums text-violet-200">
+                {earnedPoints}
+              </p>
+            </div>
+            <div>
+              <p className="text-[11px] text-slate-300">Badges Earned</p>
+              <p className="text-2xl font-bold font-mono tabular-nums text-blue-200">
+                {data.skills.filter((s) => s.progress >= 70).length} / {data.skills.length}
+              </p>
+            </div>
+            {tab === 'portfolio' && (
+              <Button onClick={() => setProjModalOpen(true)}>
+                <Plus className="w-4 h-4" />
+                Add Project
+              </Button>
+            )}
+          </div>
+        </div>
+      </div>
 
       <SegmentedTabs
         active={tab}

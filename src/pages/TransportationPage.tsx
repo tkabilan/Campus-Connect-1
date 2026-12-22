@@ -1,14 +1,14 @@
 import { useMemo, useState } from 'react';
 import { Info, Bus, Phone, Clock, MapPin } from 'lucide-react';
 import { useApp } from '../context/AppContext';
-import { EMERGENCY_CONTACTS } from '../data/seedData';
+import { ASSETS, EMERGENCY_CONTACTS } from '../data/seedData';
 import type { BusRegistration } from '../types';
 import {
+  BannerImage,
   Button,
   Card,
   Field,
   Input,
-  PageHeader,
   ProgressBar,
   SegmentedTabs,
   Select,
@@ -68,10 +68,39 @@ export function TransportationPage() {
 
   return (
     <div className="space-y-6">
-      <PageHeader
-        title="Campus Transportation"
-        subtitle="Explore college bus routes, stop timings, semester pass registration, official advisories, and emergency contacts."
-      />
+      <BannerImage
+        src={ASSETS.transitShuttle}
+        alt="Electric campus shuttle bus beside minimalist glass transit pavilion"
+        className="min-h-[195px] border border-slate-200/60 dark:border-slate-800"
+      >
+        <div className="p-6 sm:p-8 flex flex-col md:flex-row md:items-end justify-between gap-6 h-full">
+          <div className="space-y-1.5 max-w-xl">
+            <p className="text-xs font-medium text-blue-300">
+              Campus Mobility · {data.busRoutes.length} active corridors
+            </p>
+            <h1 className="text-2xl sm:text-3xl font-bold tracking-tight text-white">
+              Campus Transportation
+            </h1>
+            <p className="text-sm text-slate-200/90">
+              Explore college bus routes, morning and evening stop schedules, semester pass registration, and emergency dispatch contacts.
+            </p>
+          </div>
+          <div className="flex items-center gap-6 text-white shrink-0">
+            <div>
+              <p className="text-xs text-slate-300">Active Pass</p>
+              <p className="text-lg font-bold font-mono tabular-nums">
+                {data.busRegistration ? data.busRegistration.routeCode : 'None'}
+              </p>
+            </div>
+            <div>
+              <p className="text-xs text-slate-300">Total Stops</p>
+              <p className="text-lg font-bold font-mono tabular-nums">
+                {data.busRoutes.reduce((acc, r) => acc + r.stops.length, 0)}
+              </p>
+            </div>
+          </div>
+        </div>
+      </BannerImage>
 
       {/* Honest Demo Notice */}
       <div className="flex items-start gap-3 p-4 rounded-xl bg-blue-50 dark:bg-blue-950/30 border border-blue-200/80 dark:border-blue-800/60 text-xs text-blue-900 dark:text-blue-200">

@@ -9,15 +9,15 @@ import {
   ChevronUp,
 } from 'lucide-react';
 import { useApp } from '../context/AppContext';
-import { APTITUDE_QUIZ_QUESTIONS, INTERVIEW_QUESTIONS } from '../data/seedData';
+import { APTITUDE_QUIZ_QUESTIONS, ASSETS, INTERVIEW_QUESTIONS } from '../data/seedData';
 import type { JobApplication, Opportunity } from '../types';
 import {
+  BannerImage,
   Button,
   Card,
   Field,
   Input,
   Modal,
-  PageHeader,
   ProgressBar,
   SegmentedTabs,
   Select,
@@ -148,23 +148,42 @@ export function CareerPage() {
 
   return (
     <div className="space-y-6">
-      <PageHeader
-        title="Career Center"
-        subtitle="Explore internships and jobs, craft a clean print-ready resume, practice interviews and aptitude, and track applications."
-        action={
-          tab === 'resume' ? (
-            <Button onClick={() => window.print()}>
-              <Printer className="w-4 h-4" />
-              Print / Save PDF
-            </Button>
-          ) : tab === 'applications' ? (
-            <Button onClick={() => setAppModalOpen(true)}>
-              <Plus className="w-4 h-4" />
-              Add Application
-            </Button>
-          ) : null
-        }
-      />
+      <BannerImage
+        src={ASSETS.careerStudio}
+        alt="University career collaboration studio"
+        className="min-h-[195px] border border-slate-200/60 dark:border-slate-800"
+      >
+        <div className="p-6 sm:p-8 flex flex-col lg:flex-row lg:items-end justify-between gap-6 h-full">
+          <div className="space-y-1.5 max-w-xl">
+            <p className="text-xs font-medium text-violet-300">
+              Placement & Growth · {data.opportunities.length} curated opportunities
+            </p>
+            <h1 className="text-2xl sm:text-3xl font-bold tracking-tight text-white">
+              Career Center
+            </h1>
+            <p className="text-sm text-slate-200/90">
+              Explore internships and graduate roles, build a print-ready resume, drill aptitude and interview prompts, and manage every application.
+            </p>
+          </div>
+          <div className="flex flex-wrap items-center gap-2.5 shrink-0">
+            {tab === 'resume' ? (
+              <Button onClick={() => window.print()}>
+                <Printer className="w-4 h-4" />
+                Print / Save PDF
+              </Button>
+            ) : tab === 'applications' ? (
+              <Button onClick={() => setAppModalOpen(true)}>
+                <Plus className="w-4 h-4" />
+                Add Application
+              </Button>
+            ) : (
+              <Button onClick={() => setTab('resume')}>
+                Open Resume Builder
+              </Button>
+            )}
+          </div>
+        </div>
+      </BannerImage>
 
       <SegmentedTabs
         active={tab}

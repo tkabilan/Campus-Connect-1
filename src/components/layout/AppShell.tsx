@@ -19,12 +19,13 @@ import {
   Sun,
   CalendarDays,
   ChevronDown,
+  Home,
 } from 'lucide-react';
 import { useApp } from '../../context/AppContext';
 import { Avatar } from '../ui/Primitives';
 
 const NAV_ITEMS = [
-  { to: '/', label: 'Overview', icon: LayoutDashboard },
+  { to: '/dashboard', label: 'Overview', icon: LayoutDashboard },
   { to: '/education', label: 'Education', icon: GraduationCap },
   { to: '/sports', label: 'Sports', icon: Trophy },
   { to: '/skills', label: 'Skill Development', icon: Code2 },
@@ -143,13 +144,17 @@ export function AppShell({ children }: { children: React.ReactNode }) {
 
   const currentSectionTitle =
     NAV_ITEMS.find((item) =>
-      item.to === '/' ? location.pathname === '/' : location.pathname.startsWith(item.to)
+      item.to === '/dashboard'
+        ? location.pathname === '/dashboard'
+        : location.pathname.startsWith(item.to)
     )?.label ?? 'Overview';
 
   const SidebarContent = (
     <div className="flex flex-col h-full bg-[#0B132B] text-slate-300 border-r border-slate-800/80">
       <div className="h-16 px-5 flex items-center justify-between border-b border-white/10">
-        <BrandMark />
+        <NavLink to="/" title="Back to Campus Connect landing page">
+          <BrandMark />
+        </NavLink>
         <button
           type="button"
           onClick={() => setMobileOpen(false)}
@@ -167,7 +172,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
             <NavLink
               key={item.to}
               to={item.to}
-              end={item.to === '/'}
+              end={item.to === '/dashboard'}
               className={({ isActive }) =>
                 `flex items-center gap-3 px-3 py-2.5 rounded-lg text-sm font-medium transition-colors whitespace-nowrap ${
                   isActive
@@ -181,6 +186,16 @@ export function AppShell({ children }: { children: React.ReactNode }) {
             </NavLink>
           );
         })}
+
+        <div className="pt-4 mt-4 border-t border-white/10">
+          <NavLink
+            to="/"
+            className="flex items-center gap-3 px-3 py-2 rounded-lg text-xs font-medium text-slate-400 hover:text-white hover:bg-white/5 transition-colors whitespace-nowrap"
+          >
+            <Home className="w-4 h-4 shrink-0" />
+            <span>Landing Page</span>
+          </NavLink>
+        </div>
       </nav>
 
       {currentUser && (

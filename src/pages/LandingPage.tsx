@@ -16,7 +16,7 @@ import {
 import { useApp } from '../context/AppContext';
 import { ASSETS } from '../data/seedData';
 import { BrandMark } from '../components/layout/AppShell';
-import { ProgressBar } from '../components/ui/Primitives';
+import { MediaFrame, ProgressBar } from '../components/ui/Primitives';
 
 export function LandingPage() {
   const { currentUser, data, loginDemo } = useApp();
@@ -274,15 +274,13 @@ export function LandingPage() {
             </button>
           </div>
           <div className="lg:col-span-6 relative">
-            <div className="rounded-2xl overflow-hidden border border-slate-200 dark:border-slate-800 shadow-lg aspect-[16/10] bg-slate-900">
-              <img
-                src={ASSETS.libraryBanner}
-                alt="University library study wing"
-                referrerPolicy="no-referrer"
-                className="w-full h-full object-cover"
-              />
-            </div>
-            <div className="mt-4 sm:mt-0 sm:absolute sm:-bottom-5 sm:right-6 bg-white dark:bg-[#0E1730] border border-slate-200 dark:border-slate-700 rounded-xl shadow-lg p-4 w-full sm:w-64 space-y-2">
+            <MediaFrame
+              src={ASSETS.eduLectureHall}
+              alt="Modern university lecture hall classroom"
+              aspect="aspect-[16/10]"
+              className="rounded-2xl border border-slate-200 dark:border-slate-800 shadow-lg"
+            />
+            <div className="mt-4 sm:mt-0 sm:absolute sm:-bottom-5 sm:right-6 z-20 bg-white dark:bg-[#0E1730] border border-slate-200 dark:border-slate-700 rounded-xl shadow-lg p-4 w-full sm:w-64 space-y-2">
               <div className="flex items-center gap-2 text-xs font-medium text-slate-600 dark:text-slate-300">
                 <BookOpen className="w-4 h-4 text-blue-600" />
                 <span>CS305 · Web Engineering</span>
@@ -321,24 +319,42 @@ export function LandingPage() {
               <ArrowRight className="w-4 h-4" />
             </button>
           </div>
-          <div className="lg:col-span-6 lg:order-1 relative">
-            <div className="rounded-2xl overflow-hidden border border-slate-200 dark:border-slate-800 shadow-lg aspect-[16/10] bg-slate-900">
-              <img
-                src={ASSETS.sportsBanner}
-                alt="University athletic stadium under twilight floodlights"
-                referrerPolicy="no-referrer"
-                className="w-full h-full object-cover"
+          <div className="lg:col-span-6 lg:order-1 space-y-3 relative">
+            <MediaFrame
+              src={ASSETS.sportsBanner}
+              alt="University athletic stadium under twilight floodlights"
+              aspect="aspect-[16/10]"
+              className="rounded-2xl border border-slate-200 dark:border-slate-800 shadow-lg"
+            />
+            <div className="grid grid-cols-3 gap-3">
+              <MediaFrame
+                src={ASSETS.sportsFootball}
+                alt="Collegiate football match"
+                aspect="aspect-[4/3]"
+                className="rounded-xl border border-slate-200 dark:border-slate-800"
+              />
+              <MediaFrame
+                src={ASSETS.sportsCricket}
+                alt="University cricket match"
+                aspect="aspect-[4/3]"
+                className="rounded-xl border border-slate-200 dark:border-slate-800"
+              />
+              <MediaFrame
+                src={ASSETS.sportsBasketball}
+                alt="Collegiate indoor basketball game"
+                aspect="aspect-[4/3]"
+                className="rounded-xl border border-slate-200 dark:border-slate-800"
               />
             </div>
-            <div className="mt-4 sm:mt-0 sm:absolute sm:-bottom-5 sm:left-6 bg-white dark:bg-[#0E1730] border border-slate-200 dark:border-slate-700 rounded-xl shadow-lg p-4 w-full sm:w-64 space-y-1.5">
-              <div className="flex items-center gap-2 text-xs font-medium text-emerald-600 dark:text-emerald-400">
+            <div className="hidden sm:block sm:absolute sm:top-5 sm:left-5 z-20 bg-[#0B132B]/90 backdrop-blur-md text-white border border-white/15 rounded-xl shadow-lg p-3.5 w-60 space-y-1">
+              <div className="flex items-center gap-2 text-xs font-medium text-emerald-300">
                 <Trophy className="w-4 h-4" />
                 <span>Next Fixture</span>
               </div>
-              <p className="text-sm font-semibold text-slate-900 dark:text-white">
+              <p className="text-sm font-semibold text-white">
                 CSE Dept vs Mechanical
               </p>
-              <p className="text-xs text-slate-500 dark:text-slate-400 tabular-nums">
+              <p className="text-xs text-slate-300 tabular-nums">
                 Dec 28 · 04:30 PM · Main Turf
               </p>
             </div>
@@ -375,33 +391,41 @@ export function LandingPage() {
               </div>
             </div>
 
-            <div className="lg:col-span-7 grid grid-cols-1 sm:grid-cols-2 gap-4">
-              {data.skills.slice(0, 4).map((skill) => (
-                <div
-                  key={skill.id}
-                  className="p-5 rounded-xl bg-white/6 backdrop-blur-sm border border-white/12 space-y-3"
-                >
-                  <div className="flex items-center justify-between">
-                    <span className="text-xs text-slate-300">{skill.category}</span>
-                    <Code2 className="w-4 h-4 text-violet-300" />
+            <div className="lg:col-span-7 space-y-4">
+              <MediaFrame
+                src={ASSETS.skillsWorkspace}
+                alt="University software engineering and UI/UX collaboration workspace"
+                aspect="aspect-[16/9]"
+                className="rounded-2xl border border-white/15 shadow-2xl"
+              />
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                {data.skills.slice(0, 4).map((skill) => (
+                  <div
+                    key={skill.id}
+                    className="p-5 rounded-xl bg-white/6 backdrop-blur-sm border border-white/12 space-y-3"
+                  >
+                    <div className="flex items-center justify-between">
+                      <span className="text-xs text-slate-300">{skill.category}</span>
+                      <Code2 className="w-4 h-4 text-violet-300" />
+                    </div>
+                    <div className="flex items-baseline justify-between gap-2">
+                      <h3 className="text-base font-semibold text-white">{skill.name}</h3>
+                      <span className="text-sm font-mono font-semibold text-blue-300 tabular-nums">
+                        {skill.progress}%
+                      </span>
+                    </div>
+                    <div className="h-2 rounded-full bg-white/10 overflow-hidden">
+                      <div
+                        className="h-full rounded-full bg-gradient-to-r from-blue-500 to-violet-500"
+                        style={{ width: `${skill.progress}%` }}
+                      />
+                    </div>
+                    <p className="text-xs text-slate-400 tabular-nums">
+                      {skill.hoursLogged} / {skill.targetHours} hours logged
+                    </p>
                   </div>
-                  <div className="flex items-baseline justify-between gap-2">
-                    <h3 className="text-base font-semibold text-white">{skill.name}</h3>
-                    <span className="text-sm font-mono font-semibold text-blue-300 tabular-nums">
-                      {skill.progress}%
-                    </span>
-                  </div>
-                  <div className="h-2 rounded-full bg-white/10 overflow-hidden">
-                    <div
-                      className="h-full rounded-full bg-gradient-to-r from-blue-500 to-violet-500"
-                      style={{ width: `${skill.progress}%` }}
-                    />
-                  </div>
-                  <p className="text-xs text-slate-400 tabular-nums">
-                    {skill.hoursLogged} / {skill.targetHours} hours logged
-                  </p>
-                </div>
-              ))}
+                ))}
+              </div>
             </div>
           </div>
         </div>
@@ -435,15 +459,13 @@ export function LandingPage() {
             </button>
           </div>
           <div className="lg:col-span-6 relative">
-            <div className="rounded-2xl overflow-hidden border border-slate-200 dark:border-slate-800 shadow-lg aspect-[16/10] bg-slate-900">
-              <img
-                src={ASSETS.transitShuttle}
-                alt="Electric campus shuttle at a glass transit pavilion"
-                referrerPolicy="no-referrer"
-                className="w-full h-full object-cover"
-              />
-            </div>
-            <div className="mt-4 sm:mt-0 sm:absolute sm:-bottom-5 sm:right-6 bg-white dark:bg-[#0E1730] border border-slate-200 dark:border-slate-700 rounded-xl shadow-lg p-4 w-full sm:w-64 space-y-1.5">
+            <MediaFrame
+              src={ASSETS.transitShuttle}
+              alt="Electric campus shuttle at a glass transit pavilion"
+              aspect="aspect-[16/10]"
+              className="rounded-2xl border border-slate-200 dark:border-slate-800 shadow-lg"
+            />
+            <div className="mt-4 sm:mt-0 sm:absolute sm:-bottom-5 sm:right-6 z-20 bg-white dark:bg-[#0E1730] border border-slate-200 dark:border-slate-700 rounded-xl shadow-lg p-4 w-full sm:w-64 space-y-1.5">
               <div className="flex items-center gap-2 text-xs font-medium text-blue-600 dark:text-blue-400">
                 <Bus className="w-4 h-4" />
                 <span>Route R-01 · Central Express</span>
@@ -483,15 +505,13 @@ export function LandingPage() {
             </button>
           </div>
           <div className="lg:col-span-6 lg:order-1 relative">
-            <div className="rounded-2xl overflow-hidden border border-slate-200 dark:border-slate-800 shadow-lg aspect-[16/10] bg-slate-900">
-              <img
-                src={ASSETS.careerStudio}
-                alt="Modern university collaboration and career studio"
-                referrerPolicy="no-referrer"
-                className="w-full h-full object-cover"
-              />
-            </div>
-            <div className="mt-4 sm:mt-0 sm:absolute sm:-bottom-5 sm:left-6 bg-white dark:bg-[#0E1730] border border-slate-200 dark:border-slate-700 rounded-xl shadow-lg p-4 w-full sm:w-64 space-y-1.5">
+            <MediaFrame
+              src={ASSETS.careerInterview}
+              alt="University graduate in a confident career interview discussion"
+              aspect="aspect-[16/10]"
+              className="rounded-2xl border border-slate-200 dark:border-slate-800 shadow-lg"
+            />
+            <div className="mt-4 sm:mt-0 sm:absolute sm:-bottom-5 sm:left-6 z-20 bg-white dark:bg-[#0E1730] border border-slate-200 dark:border-slate-700 rounded-xl shadow-lg p-4 w-full sm:w-64 space-y-1.5">
               <div className="flex items-center gap-2 text-xs font-medium text-violet-600 dark:text-violet-400">
                 <Briefcase className="w-4 h-4" />
                 <span>Resume Builder Ready</span>

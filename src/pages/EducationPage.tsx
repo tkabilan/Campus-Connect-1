@@ -17,16 +17,16 @@ import {
   Minus,
 } from 'lucide-react';
 import { useApp } from '../context/AppContext';
-import { EDUCATION_QUIZ_QUESTIONS } from '../data/seedData';
+import { ASSETS, EDUCATION_QUIZ_QUESTIONS } from '../data/seedData';
 import type { Assignment, StudyNote, Subject } from '../types';
 import {
+  BannerImage,
   Button,
   Card,
   EmptyState,
   Field,
   Input,
   Modal,
-  PageHeader,
   ProgressBar,
   SegmentedTabs,
   Select,
@@ -317,52 +317,67 @@ export function EducationPage() {
 
   return (
     <div className="space-y-6">
-      <PageHeader
-        title="Education Hub"
-        subtitle="Manage subjects, track attendance, organize notes and assignments, and prepare for exams."
-        action={
-          tab === 'subjects' ? (
-            <Button onClick={openNewSubject}>
-              <Plus className="w-4 h-4" />
-              Add Subject
-            </Button>
-          ) : tab === 'notes' ? (
-            <Button
-              onClick={() => {
-                setEditingNote(null);
-                setNoteForm({
-                  subjectCode: data.subjects[0]?.code ?? 'CS301',
-                  title: '',
-                  category: 'Lecture Notes',
-                  content: '',
-                });
-                setNoteModalOpen(true);
-              }}
-            >
-              <Plus className="w-4 h-4" />
-              New Note
-            </Button>
-          ) : tab === 'assignments' ? (
-            <Button
-              onClick={() => {
-                setEditingAsg(null);
-                setAsgForm({
-                  title: '',
-                  subjectCode: data.subjects[0]?.code ?? 'CS301',
-                  dueDate: '2027-01-05',
-                  priority: 'Medium',
-                  status: 'Pending',
-                  notes: '',
-                });
-                setAsgModalOpen(true);
-              }}
-            >
-              <Plus className="w-4 h-4" />
-              Add Assignment
-            </Button>
-          ) : null
-        }
-      />
+      <BannerImage
+        src={ASSETS.eduLectureHall}
+        alt="Modern university lecture hall with tiered oak desks and skylights"
+        className="min-h-[195px] border border-slate-200/60 dark:border-slate-800"
+      >
+        <div className="p-6 sm:p-8 flex flex-col lg:flex-row lg:items-end justify-between gap-6 h-full">
+          <div className="space-y-1.5 max-w-xl">
+            <p className="text-xs font-medium text-blue-300">
+              Academic Workspace · Semester 6
+            </p>
+            <h1 className="text-2xl sm:text-3xl font-bold tracking-tight text-white">
+              Education Hub
+            </h1>
+            <p className="text-sm text-slate-200/90">
+              Manage subjects, track attendance, organize lecture notes and assignments, and prepare for exams.
+            </p>
+          </div>
+          <div className="shrink-0">
+            {tab === 'subjects' ? (
+              <Button onClick={openNewSubject}>
+                <Plus className="w-4 h-4" />
+                Add Subject
+              </Button>
+            ) : tab === 'notes' ? (
+              <Button
+                onClick={() => {
+                  setEditingNote(null);
+                  setNoteForm({
+                    subjectCode: data.subjects[0]?.code ?? 'CS301',
+                    title: '',
+                    category: 'Lecture Notes',
+                    content: '',
+                  });
+                  setNoteModalOpen(true);
+                }}
+              >
+                <Plus className="w-4 h-4" />
+                New Note
+              </Button>
+            ) : tab === 'assignments' ? (
+              <Button
+                onClick={() => {
+                  setEditingAsg(null);
+                  setAsgForm({
+                    title: '',
+                    subjectCode: data.subjects[0]?.code ?? 'CS301',
+                    dueDate: '2027-01-05',
+                    priority: 'Medium',
+                    status: 'Pending',
+                    notes: '',
+                  });
+                  setAsgModalOpen(true);
+                }}
+              >
+                <Plus className="w-4 h-4" />
+                Add Assignment
+              </Button>
+            ) : null}
+          </div>
+        </div>
+      </BannerImage>
 
       <div className="grid grid-cols-2 lg:grid-cols-4 gap-4">
         <Card className="p-4">

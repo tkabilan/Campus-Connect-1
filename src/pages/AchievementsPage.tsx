@@ -10,9 +10,10 @@ import {
 } from 'recharts';
 import { Award, Printer, GraduationCap, Trophy, BadgeCheck, FileCheck } from 'lucide-react';
 import { useApp } from '../context/AppContext';
-import { WEEKLY_GROWTH_SERIES } from '../data/seedData';
+import { ASSETS, WEEKLY_GROWTH_SERIES } from '../data/seedData';
 import type { AchievementItem } from '../types';
 import {
+  BannerImage,
   Button,
   Card,
   Modal,
@@ -42,28 +43,34 @@ export function AchievementsPage() {
 
   return (
     <div className="space-y-6">
-      <div className="rounded-2xl bg-gradient-to-r from-[#0B132B] via-[#131F42] to-[#312E81] text-white p-6 sm:p-8 border border-slate-800 flex flex-col lg:flex-row lg:items-center justify-between gap-6">
-        <div className="space-y-2 max-w-xl">
-          <p className="text-xs font-medium text-blue-300">
-            Student Merit Portfolio · {currentUser?.name}
-          </p>
-          <h1 className="text-2xl sm:text-3xl font-bold tracking-tight">
-            Achievements Center
-          </h1>
-          <p className="text-sm text-slate-300">
-            Completed courses, sports honors, skill badges, academic milestones, and printable participation certificates in one archive.
-          </p>
-        </div>
-        {data.achievements[0] && (
-          <div className="rounded-xl bg-white/10 backdrop-blur-sm border border-white/15 p-4 max-w-sm space-y-1.5 shrink-0">
-            <p className="text-[11px] font-medium text-violet-200">Latest Recognition</p>
-            <p className="text-sm font-semibold text-white">{data.achievements[0].title}</p>
-            <p className="text-xs text-slate-300 font-mono tabular-nums">
-              {data.achievements[0].issuer} · {data.achievements[0].date}
+      <BannerImage
+        src={ASSETS.loginHero}
+        alt="Illuminated university courtyard at twilight symbolizing academic excellence"
+        className="min-h-[195px] border border-slate-200/60 dark:border-slate-800"
+      >
+        <div className="p-6 sm:p-8 flex flex-col lg:flex-row lg:items-center justify-between gap-6 h-full">
+          <div className="space-y-2 max-w-xl">
+            <p className="text-xs font-medium text-blue-300">
+              Student Merit Portfolio · {currentUser?.name}
+            </p>
+            <h1 className="text-2xl sm:text-3xl font-bold tracking-tight text-white">
+              Achievements Center
+            </h1>
+            <p className="text-sm text-slate-200/90">
+              Completed courses, sports honors, skill badges, academic milestones, and printable participation certificates in one archive.
             </p>
           </div>
-        )}
-      </div>
+          {data.achievements[0] && (
+            <div className="rounded-xl bg-white/10 backdrop-blur-md border border-white/20 p-4 max-w-sm space-y-1.5 shrink-0">
+              <p className="text-[11px] font-medium text-violet-200">Latest Recognition</p>
+              <p className="text-sm font-semibold text-white">{data.achievements[0].title}</p>
+              <p className="text-xs text-slate-200 font-mono tabular-nums">
+                {data.achievements[0].issuer} · {data.achievements[0].date}
+              </p>
+            </div>
+          )}
+        </div>
+      </BannerImage>
 
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
         <StatMetric

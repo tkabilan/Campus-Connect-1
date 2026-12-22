@@ -426,29 +426,72 @@ export function BannerImage({
   src,
   alt,
   className = '',
+  eager = false,
   children,
 }: {
   src: string;
   alt: string;
   className?: string;
+  eager?: boolean;
   children?: React.ReactNode;
 }) {
   const [failed, setFailed] = useState(false);
   return (
     <div
-      className={`relative overflow-hidden rounded-xl bg-gradient-to-br from-[#0B132B] via-[#13214A] to-[#1E1B4B] ${className}`}
+      className={`group relative overflow-hidden rounded-2xl bg-gradient-to-br from-[#0B132B] via-[#13214A] to-[#1E1B4B] ${className}`}
     >
       {!failed && (
         <img
           src={src}
           alt={alt}
+          loading={eager ? 'eager' : 'lazy'}
+          decoding="async"
           referrerPolicy="no-referrer"
           onError={() => setFailed(true)}
-          className="absolute inset-0 w-full h-full object-cover"
+          className="absolute inset-0 w-full h-full object-cover transition-transform duration-700 ease-out group-hover:scale-[1.03]"
         />
       )}
-      <div className="absolute inset-0 bg-gradient-to-r from-[#060B18]/90 via-[#0B132B]/75 to-[#060B18]/45" />
+      <div className="absolute inset-0 bg-gradient-to-r from-[#060B18]/92 via-[#0B132B]/74 to-[#060B18]/40" />
       <div className="relative z-10 h-full">{children}</div>
+    </div>
+  );
+}
+
+export function MediaFrame({
+  src,
+  alt,
+  aspect = 'aspect-[16/10]',
+  className = '',
+  overlay = true,
+  children,
+}: {
+  src: string;
+  alt: string;
+  aspect?: string;
+  className?: string;
+  overlay?: boolean;
+  children?: React.ReactNode;
+}) {
+  const [failed, setFailed] = useState(false);
+  return (
+    <div
+      className={`group relative overflow-hidden ${aspect} bg-gradient-to-br from-[#0B132B] via-[#162348] to-[#2E1065] ${className}`}
+    >
+      {!failed && (
+        <img
+          src={src}
+          alt={alt}
+          loading="lazy"
+          decoding="async"
+          referrerPolicy="no-referrer"
+          onError={() => setFailed(true)}
+          className="w-full h-full object-cover transition-transform duration-500 ease-out group-hover:scale-105"
+        />
+      )}
+      {overlay && (
+        <div className="absolute inset-0 bg-gradient-to-t from-[#060B18]/85 via-[#060B18]/25 to-transparent" />
+      )}
+      {children ? <div className="absolute inset-0 z-10">{children}</div> : null}
     </div>
   );
 }

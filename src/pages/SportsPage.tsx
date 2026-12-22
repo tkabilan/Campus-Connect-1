@@ -18,11 +18,21 @@ import {
   Card,
   Field,
   Input,
+  MediaFrame,
   Modal,
   ProgressBar,
   SegmentedTabs,
   Textarea,
 } from '../components/ui/Primitives';
+
+const SPORT_PHOTOS: Record<string, string> = {
+  Football: ASSETS.sportsFootball,
+  Cricket: ASSETS.sportsCricket,
+  Basketball: ASSETS.sportsBasketball,
+  Athletics: ASSETS.sportsBanner,
+  Volleyball: ASSETS.landingAerial,
+  Badminton: ASSETS.loginHero,
+};
 
 type SportsTab = 'categories' | 'tournaments' | 'schedules' | 'fitness';
 
@@ -171,52 +181,65 @@ export function SportsPage() {
       </div>
 
       {tab === 'categories' && (
-        <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-4">
+        <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-5">
           {data.sports.map((sport) => {
             const pct = Math.round((sport.membersCount / sport.maxMembers) * 100);
+            const photo = SPORT_PHOTOS[sport.name] ?? ASSETS.sportsBanner;
             return (
-              <Card key={sport.id} className="p-5 flex flex-col justify-between gap-4">
-                <div className="space-y-2">
-                  <div className="flex items-start justify-between gap-2">
-                    <p className="text-xs text-slate-500 dark:text-slate-400">
-                      {sport.level}
-                    </p>
-                    {sport.registered && (
-                      <span className="inline-flex items-center gap-1 text-xs font-medium text-emerald-600 dark:text-emerald-400">
-                        <Check className="w-3.5 h-3.5" />
-                        Registered
-                      </span>
-                    )}
-                  </div>
-                  <h3 className="text-lg font-semibold text-slate-900 dark:text-white">
-                    {sport.name}
-                  </h3>
-                  <p className="text-xs text-slate-600 dark:text-slate-300 leading-relaxed">
-                    {sport.description}
-                  </p>
-                </div>
-
-                <div className="space-y-2.5 text-xs text-slate-500 dark:text-slate-400">
-                  <p>Coach: {sport.coach}</p>
-                  <p>{sport.schedule} · {sport.venue}</p>
-                  <div className="space-y-1 pt-1">
-                    <div className="flex justify-between">
-                      <span>Squad capacity</span>
-                      <span className="font-mono tabular-nums">
-                        {sport.membersCount} / {sport.maxMembers}
-                      </span>
+              <Card key={sport.id} className="overflow-hidden flex flex-col justify-between">
+                <div>
+                  <MediaFrame
+                    src={photo}
+                    alt={`${sport.name} collegiate sports at Campus Connect`}
+                    aspect="aspect-[16/10]"
+                  >
+                    <div className="h-full p-4 flex flex-col justify-between">
+                      <div className="flex items-center justify-between">
+                        <span className="text-[11px] font-medium text-white/90">
+                          {sport.level}
+                        </span>
+                        {sport.registered && (
+                          <span className="inline-flex items-center gap-1 text-[11px] font-semibold text-emerald-300">
+                            <Check className="w-3.5 h-3.5" />
+                            Registered
+                          </span>
+                        )}
+                      </div>
+                      <h3 className="text-xl font-bold text-white tracking-tight">
+                        {sport.name}
+                      </h3>
                     </div>
-                    <ProgressBar value={pct} color={sport.registered ? 'emerald' : 'blue'} />
+                  </MediaFrame>
+
+                  <div className="p-5 space-y-3">
+                    <p className="text-xs text-slate-600 dark:text-slate-300 leading-relaxed">
+                      {sport.description}
+                    </p>
+                    <div className="space-y-1 text-xs text-slate-500 dark:text-slate-400">
+                      <p>Coach: {sport.coach}</p>
+                      <p>{sport.schedule} · {sport.venue}</p>
+                    </div>
+                    <div className="space-y-1 pt-1">
+                      <div className="flex justify-between text-xs text-slate-500 dark:text-slate-400">
+                        <span>Squad capacity</span>
+                        <span className="font-mono tabular-nums">
+                          {sport.membersCount} / {sport.maxMembers}
+                        </span>
+                      </div>
+                      <ProgressBar value={pct} color={sport.registered ? 'emerald' : 'blue'} />
+                    </div>
                   </div>
                 </div>
 
-                <Button
-                  variant={sport.registered ? 'secondary' : 'primary'}
-                  onClick={() => toggleSportRegistration(sport.id)}
-                  className="w-full"
-                >
-                  {sport.registered ? 'Leave Squad' : `Register for ${sport.name}`}
-                </Button>
+                <div className="px-5 pb-5">
+                  <Button
+                    variant={sport.registered ? 'secondary' : 'primary'}
+                    onClick={() => toggleSportRegistration(sport.id)}
+                    className="w-full"
+                  >
+                    {sport.registered ? 'Leave Squad' : `Register for ${sport.name}`}
+                  </Button>
+                </div>
               </Card>
             );
           })}

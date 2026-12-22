@@ -17,6 +17,7 @@ import {
   Card,
   Field,
   Input,
+  MediaFrame,
   Modal,
   ProgressBar,
   SegmentedTabs,
@@ -633,45 +634,71 @@ export function CareerPage() {
       )}
 
       {tab === 'interview' && (
-        <div className="space-y-3 max-w-3xl">
-          {INTERVIEW_QUESTIONS.map((item) => {
-            const open = openFaqId === item.id;
-            return (
-              <Card key={item.id} className="overflow-hidden">
-                <button
-                  type="button"
-                  onClick={() => setOpenFaqId(open ? '' : item.id)}
-                  className="w-full px-6 py-4 flex items-center justify-between gap-4 text-left hover:bg-slate-50/70 dark:hover:bg-slate-800/30 cursor-pointer"
-                >
-                  <div>
-                    <p className="text-xs text-blue-600 dark:text-blue-400 font-medium">
-                      {item.category}
-                    </p>
-                    <p className="text-sm font-semibold text-slate-900 dark:text-white mt-0.5">
-                      {item.question}
-                    </p>
-                  </div>
-                  {open ? (
-                    <ChevronUp className="w-4 h-4 text-slate-400 shrink-0" />
-                  ) : (
-                    <ChevronDown className="w-4 h-4 text-slate-400 shrink-0" />
-                  )}
-                </button>
-                {open && (
-                  <div className="px-6 pb-5 pt-2 border-t border-slate-100 dark:border-slate-800 space-y-2.5 text-xs leading-relaxed">
-                    <p className="text-slate-600 dark:text-slate-300">
-                      <span className="font-semibold text-slate-900 dark:text-white">Tip: </span>
-                      {item.tip}
-                    </p>
-                    <div className="p-3.5 rounded-lg bg-slate-50 dark:bg-[#0B132B] text-slate-700 dark:text-slate-200">
-                      <span className="font-semibold">Sample response: </span>
-                      {item.sampleAnswer}
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+          <div className="lg:col-span-7 space-y-3">
+            {INTERVIEW_QUESTIONS.map((item) => {
+              const open = openFaqId === item.id;
+              return (
+                <Card key={item.id} className="overflow-hidden">
+                  <button
+                    type="button"
+                    onClick={() => setOpenFaqId(open ? '' : item.id)}
+                    className="w-full px-6 py-4 flex items-center justify-between gap-4 text-left hover:bg-slate-50/70 dark:hover:bg-slate-800/30 cursor-pointer"
+                  >
+                    <div>
+                      <p className="text-xs text-blue-600 dark:text-blue-400 font-medium">
+                        {item.category}
+                      </p>
+                      <p className="text-sm font-semibold text-slate-900 dark:text-white mt-0.5">
+                        {item.question}
+                      </p>
                     </div>
-                  </div>
-                )}
-              </Card>
-            );
-          })}
+                    {open ? (
+                      <ChevronUp className="w-4 h-4 text-slate-400 shrink-0" />
+                    ) : (
+                      <ChevronDown className="w-4 h-4 text-slate-400 shrink-0" />
+                    )}
+                  </button>
+                  {open && (
+                    <div className="px-6 pb-5 pt-2 border-t border-slate-100 dark:border-slate-800 space-y-2.5 text-xs leading-relaxed">
+                      <p className="text-slate-600 dark:text-slate-300">
+                        <span className="font-semibold text-slate-900 dark:text-white">Tip: </span>
+                        {item.tip}
+                      </p>
+                      <div className="p-3.5 rounded-lg bg-slate-50 dark:bg-[#0B132B] text-slate-700 dark:text-slate-200">
+                        <span className="font-semibold">Sample response: </span>
+                        {item.sampleAnswer}
+                      </div>
+                    </div>
+                  )}
+                </Card>
+              );
+            })}
+          </div>
+
+          <Card className="lg:col-span-5 overflow-hidden">
+            <MediaFrame
+              src={ASSETS.careerInterview}
+              alt="Graduate student in a confident career mentorship interview"
+              aspect="aspect-[16/10]"
+            >
+              <div className="h-full p-5 flex flex-col justify-end">
+                <p className="text-xs font-medium text-blue-200">Interview Readiness</p>
+                <p className="text-base font-bold text-white mt-0.5">
+                  Structure clear answers with the STAR method
+                </p>
+              </div>
+            </MediaFrame>
+            <div className="p-5 space-y-2 text-xs text-slate-600 dark:text-slate-300 leading-relaxed">
+              <p className="font-semibold text-slate-900 dark:text-white">
+                Before your next panel screen
+              </p>
+              <p>
+                Review your projects tab, prepare two concrete trade-offs you solved, and keep
+                concise metrics ready for every team contribution listed on your resume.
+              </p>
+            </div>
+          </Card>
         </div>
       )}
 

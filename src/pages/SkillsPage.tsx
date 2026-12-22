@@ -8,9 +8,10 @@ import {
   ExternalLink,
 } from 'lucide-react';
 import { useApp } from '../context/AppContext';
-import { SKILL_QUIZ_QUESTIONS } from '../data/seedData';
+import { ASSETS, SKILL_QUIZ_QUESTIONS } from '../data/seedData';
 import type { PortfolioProject } from '../types';
 import {
+  BannerImage,
   Button,
   Card,
   Field,
@@ -116,12 +117,12 @@ export function SkillsPage() {
 
   return (
     <div className="space-y-6">
-      <div className="relative overflow-hidden rounded-2xl bg-gradient-to-br from-[#0B132B] via-[#172554] to-[#4C1D95] text-white p-6 sm:p-8 border border-slate-800">
-        <div
-          aria-hidden="true"
-          className="pointer-events-none absolute -right-12 -top-12 w-72 h-72 rounded-full bg-violet-500/25 blur-3xl"
-        />
-        <div className="relative z-10 flex flex-col lg:flex-row lg:items-end justify-between gap-6">
+      <BannerImage
+        src={ASSETS.skillsWorkspace}
+        alt="Students collaborating on software engineering and UI design at dual monitors"
+        className="min-h-[210px] border border-slate-200/60 dark:border-slate-800"
+      >
+        <div className="p-6 sm:p-8 flex flex-col lg:flex-row lg:items-end justify-between gap-6 h-full">
           <div className="space-y-2 max-w-xl">
             <p className="text-xs font-medium text-violet-300">
               Personal Growth Studio · {data.skills.length} skill tracks
@@ -133,7 +134,7 @@ export function SkillsPage() {
               Build technical, creative, and leadership capabilities with interactive learning roadmaps, daily challenges, and a curated project portfolio.
             </p>
           </div>
-          <div className="flex flex-wrap items-center gap-6 shrink-0">
+          <div className="flex flex-wrap items-center gap-6 shrink-0 text-white">
             <div>
               <p className="text-[11px] text-slate-300">Hours Logged</p>
               <p className="text-2xl font-bold font-mono tabular-nums">
@@ -160,7 +161,7 @@ export function SkillsPage() {
             )}
           </div>
         </div>
-      </div>
+      </BannerImage>
 
       <SegmentedTabs
         active={tab}

@@ -32,6 +32,7 @@ import {
   BannerImage,
   Button,
   Card,
+  MediaFrame,
   ProgressBar,
   StatMetric,
 } from '../components/ui/Primitives';
@@ -400,6 +401,41 @@ export function OverviewPage() {
             ))}
           </div>
         </Card>
+      </div>
+
+      {/* Visual Module Gallery */}
+      <div className="space-y-3">
+        <div className="flex items-center justify-between">
+          <h2 className="text-base font-semibold text-slate-900 dark:text-white">
+            Explore Your Campus Pillars
+          </h2>
+          <span className="text-xs text-slate-500 dark:text-slate-400">
+            5 connected experiences
+          </span>
+        </div>
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-4">
+          {[
+            { label: 'Education', meta: `${data.subjects.length} subjects`, img: ASSETS.eduLectureHall, to: '/education' },
+            { label: 'Sports', meta: `${metrics.registeredSports} active squads`, img: ASSETS.sportsFootball, to: '/sports' },
+            { label: 'Skill Development', meta: `${data.skills.length} tracks`, img: ASSETS.skillsWorkspace, to: '/skills' },
+            { label: 'Transportation', meta: `${data.busRoutes.length} corridors`, img: ASSETS.transitShuttle, to: '/transportation' },
+            { label: 'Career Center', meta: `${data.opportunities.length} listings`, img: ASSETS.careerInterview, to: '/career' },
+          ].map((tile) => (
+            <button
+              key={tile.label}
+              type="button"
+              onClick={() => navigate(tile.to)}
+              className="text-left rounded-xl overflow-hidden border border-slate-200 dark:border-slate-800 hover:border-blue-500/70 transition-colors cursor-pointer"
+            >
+              <MediaFrame src={tile.img} alt={tile.label} aspect="aspect-[4/3]">
+                <div className="h-full p-3.5 flex flex-col justify-end">
+                  <p className="text-sm font-semibold text-white leading-tight">{tile.label}</p>
+                  <p className="text-[11px] text-slate-200/90 mt-0.5">{tile.meta}</p>
+                </div>
+              </MediaFrame>
+            </button>
+          ))}
+        </div>
       </div>
 
       {/* Bottom Row: Upcoming Events, Recent Activity, Recommended Opportunities */}

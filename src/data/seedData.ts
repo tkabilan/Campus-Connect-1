@@ -13,6 +13,12 @@ export const ASSETS = {
   landingAerial: '/src/assets/images/campus_landing_aerial_1797930786129.jpg',
   transitShuttle: '/src/assets/images/campus_transit_shuttle_1797930788773.jpg',
   careerStudio: '/src/assets/images/campus_career_studio_1797930789089.jpg',
+  eduLectureHall: '/src/assets/images/edu_lecture_hall_1797931194050.jpg',
+  sportsFootball: '/src/assets/images/sports_football_action_1797931193459.jpg',
+  sportsCricket: '/src/assets/images/sports_cricket_match_1797931195305.jpg',
+  sportsBasketball: '/src/assets/images/sports_basketball_court_1797931195509.jpg',
+  skillsWorkspace: '/src/assets/images/skills_coding_workspace_1797931196135.jpg',
+  careerInterview: '/src/assets/images/career_interview_meeting_1797931195784.jpg',
 };
 
 export const DEMO_USERS: UserAccount[] = [
